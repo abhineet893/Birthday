@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Surprise ❤</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #ffb6c1, #ff5f7e);
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      max-width: 750px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1, h2 {
+      color: #ff3f6c;
+    }
+
+    button {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      background: linear-gradient(45deg, #ff3f6c, #ff85a2);
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      text-align: left;
+      animation: fadeUp 1.5s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    /* Candles */
+    .candles {
+      font-size: 40px;
+      margin: 15px 0;
+      animation: flicker 1s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { opacity: 1; }
+      to { opacity: 0.6; }
+    }
+
+    /* Fireworks */
+    .firework {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: gold;
+      border-radius: 50%;
+      animation: explode 1.2s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(6); opacity: 0; }
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #777;
+      text-align: center;
+    }
+  </style></head>
+<body><div class="screen">
+  <div class="card">
+    <h1>Hey My Love ❤</h1>
+    <p>I have a magical surprise waiting for you ✨</p>
+    <button onclick="openSurprise()">Open My Surprise 🎁</button><div class="hidden" id="surprise">
+  <div class="candles">🕯🕯🕯🎂🕯🕯🕯</div>
+  <h2>Happy Birthday My Love 🎉🎂</h2>
+
+  <div class="message">
+    <p>
+      Happy Birthday, my love ❤<br><br>
+      Today is the most beautiful day because it is the birthday of my puchkuuu.
+      You are my happiness, my peace, and my biggest blessing 🌸<br><br>
+
+      Your smile gives me strength and calm. You are my janahhh,
+      my world, and my safe place 💫<br><br>
+
+      You are my little shehzadi, my mohtarmaah,
+      and my forever cute gudiyaaa 🧸❤<br><br>
+
+      Your love is sweet like rasmalaiiii 😋💕
+      You are my shonaaa and my bachaaaa,
+      and I promise to always protect you 🤍<br><br>
+
+      May your life shine with happiness, love, and success 🌈✨<br><br>
+
+      I love you forever 💖
+    </p>
+  </div>
+</div>
+
+<footer>Made with endless love ❤</footer>
+
+  </div>
+</div><script>
+  function openSurprise() {
+    document.getElementById('surprise').classList.remove('hidden');
+    createHearts();
+    fireworks();
+  }
+
+  function createHearts() {
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 400);
+  }
+
+  function fireworks() {
+    setInterval(() => {
+      const firework = document.createElement('div');
+      firework.className = 'firework';
+      firework.style.left = Math.random() * 100 + 'vw';
+      firework.style.top = Math.random() * 60 + 'vh';
+      document.body.appendChild(firework);
+      setTimeout(() => firework.remove(), 1200);
+    }, 700);
+  }
+</script></body>
+</html>
